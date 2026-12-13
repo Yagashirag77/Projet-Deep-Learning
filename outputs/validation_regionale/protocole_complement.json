@@ -1,0 +1,8 @@
+{
+  "ajoute_le": "2026-12-03 05:25",
+  "statut": "EXPLORATOIRE : décidé après lecture des premiers résultats, y compris ceux du test des régions",
+  "combine": "Siamese 2019+2021, BCE + 0,5 contrastive, 2021 recalée, augmentation forte. Règle : réunir les améliorations dont l'AP de validation moyenne dépasse celle de deux_dates (recale +0,070 ; hybride +0,032 ; aug_forte +0,019).",
+  "mlr_*": "mêmes modèles classiques, avec 2021 recalée, pour comparer à entrées égales",
+  "inchange": "partitions, tampon, graines, budget, choix sur validation",
+  "mlra_logistique": "ajouté le 2026-12-03 au matin, après lecture de la robustesse : régression logistique (2021 recalée) entraînée avec la même augmentation d'éclairage que « combine » (original + 3 copies perturbées). Contrôle équitable de la stabilité des seuils."
+}

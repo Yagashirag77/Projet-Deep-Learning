@@ -1,0 +1,33 @@
+{
+  "region": 4,
+  "statut": "TERMINEE",
+  "lot": "ACCEPTE",
+  "arbres": 13177,
+  "alertes": 669,
+  "non_evaluables": 2119,
+  "taux_alerte_lot": 0.05312286559915003,
+  "ecart_max_vs_noyau": 2.9785919175573383e-08,
+  "arbres_compares": 13177,
+  "objets_geojson": 13177,
+  "eclaircie": {
+    "statut": "TERMINEE",
+    "statutLot": "ACCEPTE",
+    "nbAlertes": 231,
+    "nbNonEvaluables": 10608,
+    "tauxAlerteLot": 0.17469833801320483,
+    "messageLot": "Garde-fous du lot passés. Les alertes restent des hypothèses à vérifier sur le terrain."
+  },
+  "reflectance": {
+    "statut": "ECHEC",
+    "erreurType": "ENTREE_REJETEE",
+    "erreurMessage": "Service d'inférence (422) : {\"detail\":{\"code\":\"ENTREE_REJETEE\",\"route\":\"REJECTED\",\"message\":\"Entrée invalide ou contradictoire : correction demandée, aucune prédiction.\",\"compatibilite\":{\"controles\":[{\"C0_type\":\"ok\",\"C1_georeference\":\"ok\",\"C2_bandes_rgb\":\"ok\",\"C3_resolution\":\"ok\",\"C4_radiometrie\":\"ok\",\"C5_couverture\":\"ok\",\"C6_declarations\":\"ok\",\"C7_plausibilite_spectrale\":\"non_verifiable\"},{\"C0_type\":\"ok\",\"C1_georeference\":\"ok\",\"C2_bandes_rgb\":\"bloquant\",\"C3_resolution\":\"ok\",\"C4_radiometrie\":\"a_pretraiter\",\"C5_couverture\":\"ok\",\"C6_declarations\":\"ok\",\"C7_plausibilite_spectrale\":\"non_verifiable\"}],\"paire\":{\"P1_meme_type\":\"ok\",\"P2_meme_capteur\":\"ok\",\"P3_resolutions_proches\":\"ok\",\"P4_meme_radiometrie\":\"bloquant\",\"P5_ordre_des_dates\":\"ok\"},\"avertissements\":[\"image 2 : Valeur de remplissage non déclarée détectée : 0 sur toutes les bandes (81.6% de l'échantillon) ; nodata déclaré : None. Pixels exclus, à confirmer par le fournisseur.\"],\"bandes_rgb\":[[1,2,3],null],\"modele_requis\":null,\"inference_autorisee\":false,\"raison_inference\":null,\"pretraitements\":[],\"mode_entree\":\"STANDARD\",\"route\":\"REJECTED\",\"description_route\":\"Entrée invalide ou contradictoire : correction demandée, aucune prédiction.\",\"codes\":[\"BANDES_NON_IDENTIFIEES\",\"RADIOMETRIES_DIFFERENTES\"],\"motifs\":[\"image 2 : rôles R, G, B non identifiés dans les métadonnées ([None, None, None]) ; les déclarer (champ bandes) si l'ordre est connu\",\"paire : P4_meme_radiometrie\"],\"profils\":[{\"fichier\":\"5773c973_region4_2019.tif\",\"type_detecte\":\"satellite_rgb\",\"type_declare\":null,\"type_retenu\":\"satellite_rgb\",\"coherence_declaration\":\"non_declare\",\"n_bandes\":3,\"roles_bandes\":[\"R\",\"G\",\"B\"],\"source_roles\":\"colorinterp\",\"dtype\":\"uint8\",\"radiometrie\":\"uint8\",\"nodata\":null,\"part_invalide\":0.0,\"crs\":\"EPSG:32633\",\"resolution_native_m\":0.5,\"date_acquisition\":\"2019-06-01\",\"source_date\":\"declaration\",\"capteur\":\"WorldView-2\",\"source_capteur\"",
+    "route": "REJECTED",
+    "code": null,
+    "message": null
+  },
+  "dates_inversees": {
+    "code": "ORDRE_DES_DATES",
+    "message": "L'image « avant » doit être antérieure à l'image « après ».",
+    "statut": 400
+  }
+}

@@ -1,0 +1,624 @@
+[
+  {
+    "etape": "état du service",
+    "requete": "GET /api/inference/etat",
+    "statut_http": 200,
+    "reponse": {
+      "sante": {
+        "statut": "ok",
+        "modele_charge": true,
+        "erreur_modele": null,
+        "analyses_en_cours": 0,
+        "stockage": "C:\\Users\\Microsoft\\Desktop\\Project-JEE_DL\\storage",
+        "detecteur_couronnes_charge": true,
+        "erreur_detecteur_couronnes": null
+      },
+      "modele": {
+        "nom": "Siamese v2 deux dates — validation régionale, région 4 exclue de l'entraînement (3 graines)",
+        "cible": "disparition apparente d'une couronne d'olivier entre deux dates (pas un diagnostic sanitaire)",
+        "checkpoint": "outputs/validation_regionale/application/modele_region_4/modele.pt",
+        "checkpoint_sha256": "3cce5d343ebebab1146ad9c62f3ad6bc5a480e3114efe01556690a6a12d1c741",
+        "onnx": [
+          {
+            "fichier": "siamese_v2_seed0.onnx",
+            "sha256": "276cc70fb723c43e16ff6edf64726ef3c34860abd48296b95c79d7fffa5de04b"
+          },
+          {
+            "fichier": "siamese_v2_seed1.onnx",
+            "sha256": "dad18c97fdade9b4f4a7641e4b26225c50bcef357a3736caa1c0e3eaef9231aa"
+          },
+          {
+            "fichier": "siamese_v2_seed2.onnx",
+            "sha256": "65ab31f7fb78e38bbf367e9b9f4ef2ca7c1d13ec9aae1312a78fd79450ff6272"
+          }
+        ],
+        "config": {
+          "width": 16,
+          "dropout": 0.3
+        },
+        "patch_px": 32,
+        "resolution_m": 0.5,
+        "normalisation": {
+          "mean": [
+            0.5981038204847948,
+            0.607135042724427,
+            0.5640145298189876
+          ],
+          "std": [
+            0.2750068407135896,
+            0.26658944189813966,
+            0.27998737551634917
+          ],
+          "source": "entraînement OQDS"
+        },
+        "seuil": 0.6023852229118347,
+        "bande_incertitude_G3": [
+          0.4040191322565079,
+          0.8007513135671616
+        ],
+        "garde_fous": {
+          "G1_noir_max": 0.2,
+          "G2_dlum_bloc": [
+            -24.51159065246582,
+            18.85853668212891
+          ],
+          "G4_taux_alerte_lot": [
+            0.031192465117694496,
+            0.18715479070616697
+          ],
+          "G5": {
+            "fenetre_px": 512,
+            "pic_min": 0.08,
+            "decalage_max_px": 1.0
+          }
+        },
+        "calibration": "outputs/validation_regionale/application/modele_region_4/garde_fous.json",
+        "domaine_entrainement": "OQDS, WorldView-2 RGB 0,5 m, Pouilles (Italie), 2019→2021",
+        "avertissement": "Les scores estiment la disparition apparente d'une couronne entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain."
+      },
+      "joignable": true
+    }
+  },
+  {
+    "etape": "créer l'exploitation",
+    "requete": "POST /api/exploitations",
+    "statut_http": 201,
+    "reponse": {
+      "id": 1,
+      "nom": "Région OQDS 4 (non vue à l'entraînement)",
+      "region": "Pouilles (Italie)",
+      "commune": null,
+      "description": "Données OQDS (Italie) déjà utilisées à l'Étape 1 — démonstration technique, pas une validation externe.",
+      "creeLe": "2026-12-03T03:13:18.157744500Z",
+      "nbParcelles": 0
+    }
+  },
+  {
+    "etape": "créer la parcelle",
+    "requete": "POST /api/exploitations/1/parcelles",
+    "statut_http": 201,
+    "reponse": {
+      "id": 1,
+      "exploitationId": 1,
+      "exploitationNom": "Région OQDS 4 (non vue à l'entraînement)",
+      "nom": "Région 4",
+      "variete": "inconnue",
+      "surfaceHa": null,
+      "creeLe": "2026-12-03T03:13:18.244477600Z",
+      "nbOliviers": 0,
+      "nbAnalyses": 0
+    }
+  },
+  {
+    "etape": "importer les positions",
+    "requete": "POST /api/parcelles/1/oliviers/import",
+    "statut_http": 200,
+    "reponse": {
+      "lus": 13194,
+      "importes": 13194,
+      "doublonsIgnores": 0,
+      "totalParcelle": 13194
+    }
+  },
+  {
+    "etape": "importer l'image 2019",
+    "requete": "POST /api/parcelles/1/images",
+    "statut_http": 201,
+    "reponse": {
+      "id": 1,
+      "parcelleId": 1,
+      "dateAcquisition": "2019-06-01",
+      "capteur": "WorldView-2",
+      "nomOriginal": "region4_2019.tif",
+      "tailleOctets": 20986134,
+      "origine": "IMPORTE",
+      "chemin": "uploads/parcelle-1/5773c973_region4_2019.tif",
+      "creeLe": "2026-12-03T03:13:21.030478200Z",
+      "typeDeclare": null,
+      "typeRetenu": "satellite_rgb",
+      "routeIndicative": "IN_DOMAIN"
+    }
+  },
+  {
+    "etape": "importer l'image 2021",
+    "requete": "POST /api/parcelles/1/images",
+    "statut_http": 201,
+    "reponse": {
+      "id": 2,
+      "parcelleId": 1,
+      "dateAcquisition": "2021-06-01",
+      "capteur": "WorldView-2",
+      "nomOriginal": "region4_2021.tif",
+      "tailleOctets": 19298981,
+      "origine": "IMPORTE",
+      "chemin": "uploads/parcelle-1/663df5f2_region4_2021.tif",
+      "creeLe": "2026-12-03T03:13:21.689924200Z",
+      "typeDeclare": null,
+      "typeRetenu": "satellite_rgb",
+      "routeIndicative": "IN_DOMAIN"
+    }
+  },
+  {
+    "etape": "analyse complète",
+    "requete": "POST /api/parcelles/1/analyses",
+    "statut_http": 202,
+    "reponse": {
+      "id": 1,
+      "parcelleId": 1,
+      "parcelleNom": "Région 4",
+      "exploitationNom": "Région OQDS 4 (non vue à l'entraînement)",
+      "imageAvant": {
+        "id": 1,
+        "parcelleId": 1,
+        "dateAcquisition": "2019-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2019.tif",
+        "tailleOctets": 20986134,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/5773c973_region4_2019.tif",
+        "creeLe": "2026-12-03T03:13:21.030478Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "imageApres": {
+        "id": 2,
+        "parcelleId": 1,
+        "dateAcquisition": "2021-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2021.tif",
+        "tailleOctets": 19298981,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/663df5f2_region4_2021.tif",
+        "creeLe": "2026-12-03T03:13:21.689924Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "corrigerRecalage": false,
+      "statut": "SOUMISE",
+      "etape": "en file d'attente",
+      "statutLot": null,
+      "messageLot": null,
+      "decisionsExploitables": false,
+      "nbArbresEnvoyes": 13194,
+      "nbArbresAnalyses": null,
+      "nbAlertes": null,
+      "nbAlertesFortes": null,
+      "nbNonEvaluables": null,
+      "tauxAlerteLot": null,
+      "seuil": null,
+      "modeleSha256": null,
+      "erreurType": null,
+      "erreurMessage": null,
+      "creeLe": "2026-12-03T03:13:21.931721Z",
+      "termineeLe": null,
+      "inferenceId": "da8eb47999cb4a80879f4a029b877b2e",
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain.",
+      "route": "IN_DOMAIN"
+    }
+  },
+  {
+    "etape": "analyse complète : état final",
+    "requete": "GET /api/analyses/1",
+    "statut_http": 200,
+    "reponse": {
+      "id": 1,
+      "parcelleId": 1,
+      "parcelleNom": "Région 4",
+      "exploitationNom": "Région OQDS 4 (non vue à l'entraînement)",
+      "imageAvant": {
+        "id": 1,
+        "parcelleId": 1,
+        "dateAcquisition": "2019-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2019.tif",
+        "tailleOctets": 20986134,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/5773c973_region4_2019.tif",
+        "creeLe": "2026-12-03T03:13:21.030478Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "imageApres": {
+        "id": 2,
+        "parcelleId": 1,
+        "dateAcquisition": "2021-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2021.tif",
+        "tailleOctets": 19298981,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/663df5f2_region4_2021.tif",
+        "creeLe": "2026-12-03T03:13:21.689924Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "corrigerRecalage": false,
+      "statut": "TERMINEE",
+      "etape": "terminée",
+      "statutLot": "ACCEPTE",
+      "messageLot": "Garde-fous du lot passés. Les alertes restent des hypothèses à vérifier sur le terrain.",
+      "decisionsExploitables": true,
+      "nbArbresEnvoyes": 13194,
+      "nbArbresAnalyses": 13177,
+      "nbAlertes": 669,
+      "nbAlertesFortes": 324,
+      "nbNonEvaluables": 2119,
+      "tauxAlerteLot": 0.05312286559915003,
+      "seuil": 0.6023852229118347,
+      "modeleSha256": "3cce5d343ebebab1146ad9c62f3ad6bc5a480e3114efe01556690a6a12d1c741",
+      "erreurType": null,
+      "erreurMessage": null,
+      "creeLe": "2026-12-03T03:13:21.931721Z",
+      "termineeLe": "2026-12-03T03:13:35.646226Z",
+      "inferenceId": "da8eb47999cb4a80879f4a029b877b2e",
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain.",
+      "route": "IN_DOMAIN"
+    }
+  },
+  {
+    "etape": "analyse complète : résultats",
+    "requete": "GET /api/analyses/1/resultats",
+    "statut_http": 200,
+    "reponse": {
+      "analyseId": 1,
+      "statutLot": "ACCEPTE",
+      "decisionsExploitables": true,
+      "messageLot": "Garde-fous du lot passés. Les alertes restent des hypothèses à vérifier sur le terrain.",
+      "seuil": 0.6023852229118347,
+      "bandeIncertitudeG3": [
+        0.4040191322565079,
+        0.8007513135671616
+      ],
+      "parCategorie": {
+        "alerte": 669,
+        "non_alerte": 10389,
+        "non_evaluable": 2119,
+        "suspendu": 0
+      },
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain."
+    }
+  },
+  {
+    "etape": "export GeoJSON (FastAPI)",
+    "requete": "GET /analyses/da8eb47999cb4a80879f4a029b877b2e/results.geojson",
+    "statut_http": 200,
+    "reponse": {
+      "objets": 13177
+    }
+  },
+  {
+    "etape": "importer une image 2021 éclaircie ×1,2",
+    "requete": "POST /api/parcelles/1/images",
+    "statut_http": 201,
+    "reponse": {
+      "id": 3,
+      "parcelleId": 1,
+      "dateAcquisition": "2021-06-01",
+      "capteur": "WorldView-2",
+      "nomOriginal": "region4_2021_eclaircie.tif",
+      "tailleOctets": 16500123,
+      "origine": "IMPORTE",
+      "chemin": "uploads/parcelle-1/e243f824_region4_2021_eclaircie.tif",
+      "creeLe": "2026-12-03T03:13:40.334322500Z",
+      "typeDeclare": null,
+      "typeRetenu": "satellite_rgb",
+      "routeIndicative": "IN_DOMAIN"
+    }
+  },
+  {
+    "etape": "image éclaircie",
+    "requete": "POST /api/parcelles/1/analyses",
+    "statut_http": 202,
+    "reponse": {
+      "id": 2,
+      "parcelleId": 1,
+      "parcelleNom": "Région 4",
+      "exploitationNom": "Région OQDS 4 (non vue à l'entraînement)",
+      "imageAvant": {
+        "id": 1,
+        "parcelleId": 1,
+        "dateAcquisition": "2019-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2019.tif",
+        "tailleOctets": 20986134,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/5773c973_region4_2019.tif",
+        "creeLe": "2026-12-03T03:13:21.030478Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "imageApres": {
+        "id": 3,
+        "parcelleId": 1,
+        "dateAcquisition": "2021-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2021_eclaircie.tif",
+        "tailleOctets": 16500123,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/e243f824_region4_2021_eclaircie.tif",
+        "creeLe": "2026-12-03T03:13:40.334323Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "corrigerRecalage": false,
+      "statut": "SOUMISE",
+      "etape": "en file d'attente",
+      "statutLot": null,
+      "messageLot": null,
+      "decisionsExploitables": false,
+      "nbArbresEnvoyes": 13194,
+      "nbArbresAnalyses": null,
+      "nbAlertes": null,
+      "nbAlertesFortes": null,
+      "nbNonEvaluables": null,
+      "tauxAlerteLot": null,
+      "seuil": null,
+      "modeleSha256": null,
+      "erreurType": null,
+      "erreurMessage": null,
+      "creeLe": "2026-12-03T03:13:40.508137Z",
+      "termineeLe": null,
+      "inferenceId": "8fdee4ab61214902a25266410c029f1e",
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain.",
+      "route": "IN_DOMAIN"
+    }
+  },
+  {
+    "etape": "image éclaircie : état final",
+    "requete": "GET /api/analyses/2",
+    "statut_http": 200,
+    "reponse": {
+      "id": 2,
+      "parcelleId": 1,
+      "parcelleNom": "Région 4",
+      "exploitationNom": "Région OQDS 4 (non vue à l'entraînement)",
+      "imageAvant": {
+        "id": 1,
+        "parcelleId": 1,
+        "dateAcquisition": "2019-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2019.tif",
+        "tailleOctets": 20986134,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/5773c973_region4_2019.tif",
+        "creeLe": "2026-12-03T03:13:21.030478Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "imageApres": {
+        "id": 3,
+        "parcelleId": 1,
+        "dateAcquisition": "2021-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2021_eclaircie.tif",
+        "tailleOctets": 16500123,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/e243f824_region4_2021_eclaircie.tif",
+        "creeLe": "2026-12-03T03:13:40.334323Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "corrigerRecalage": false,
+      "statut": "TERMINEE",
+      "etape": "terminée",
+      "statutLot": "ACCEPTE",
+      "messageLot": "Garde-fous du lot passés. Les alertes restent des hypothèses à vérifier sur le terrain.",
+      "decisionsExploitables": true,
+      "nbArbresEnvoyes": 13194,
+      "nbArbresAnalyses": 13177,
+      "nbAlertes": 231,
+      "nbAlertesFortes": 127,
+      "nbNonEvaluables": 10608,
+      "tauxAlerteLot": 0.17469833801320483,
+      "seuil": 0.6023852229118347,
+      "modeleSha256": "3cce5d343ebebab1146ad9c62f3ad6bc5a480e3114efe01556690a6a12d1c741",
+      "erreurType": null,
+      "erreurMessage": null,
+      "creeLe": "2026-12-03T03:13:40.508137Z",
+      "termineeLe": "2026-12-03T03:13:54.616026Z",
+      "inferenceId": "8fdee4ab61214902a25266410c029f1e",
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain.",
+      "route": "IN_DOMAIN"
+    }
+  },
+  {
+    "etape": "image éclaircie : résultats",
+    "requete": "GET /api/analyses/2/resultats",
+    "statut_http": 200,
+    "reponse": {
+      "analyseId": 2,
+      "statutLot": "ACCEPTE",
+      "decisionsExploitables": true,
+      "messageLot": "Garde-fous du lot passés. Les alertes restent des hypothèses à vérifier sur le terrain.",
+      "seuil": 0.6023852229118347,
+      "bandeIncertitudeG3": [
+        0.4040191322565079,
+        0.8007513135671616
+      ],
+      "parCategorie": {
+        "alerte": 231,
+        "non_alerte": 2338,
+        "non_evaluable": 10608,
+        "suspendu": 0
+      },
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain."
+    }
+  },
+  {
+    "etape": "importer une image en réflectance",
+    "requete": "POST /api/parcelles/1/images",
+    "statut_http": 201,
+    "reponse": {
+      "id": 4,
+      "parcelleId": 1,
+      "dateAcquisition": "2021-06-01",
+      "capteur": "WorldView-2",
+      "nomOriginal": "region4_2021_reflectance.tif",
+      "tailleOctets": 34463514,
+      "origine": "IMPORTE",
+      "chemin": "uploads/parcelle-1/455e1bc6_region4_2021_reflectance.tif",
+      "creeLe": "2026-12-03T03:13:56.320125900Z",
+      "typeDeclare": null,
+      "typeRetenu": "satellite_rgb",
+      "routeIndicative": "REJECTED"
+    }
+  },
+  {
+    "etape": "image en réflectance",
+    "requete": "POST /api/parcelles/1/analyses",
+    "statut_http": 202,
+    "reponse": {
+      "id": 3,
+      "parcelleId": 1,
+      "parcelleNom": "Région 4",
+      "exploitationNom": "Région OQDS 4 (non vue à l'entraînement)",
+      "imageAvant": {
+        "id": 1,
+        "parcelleId": 1,
+        "dateAcquisition": "2019-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2019.tif",
+        "tailleOctets": 20986134,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/5773c973_region4_2019.tif",
+        "creeLe": "2026-12-03T03:13:21.030478Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "imageApres": {
+        "id": 4,
+        "parcelleId": 1,
+        "dateAcquisition": "2021-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2021_reflectance.tif",
+        "tailleOctets": 34463514,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/455e1bc6_region4_2021_reflectance.tif",
+        "creeLe": "2026-12-03T03:13:56.320126Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "REJECTED"
+      },
+      "corrigerRecalage": false,
+      "statut": "ECHEC",
+      "etape": "échec",
+      "statutLot": null,
+      "messageLot": null,
+      "decisionsExploitables": false,
+      "nbArbresEnvoyes": 13194,
+      "nbArbresAnalyses": null,
+      "nbAlertes": null,
+      "nbAlertesFortes": null,
+      "nbNonEvaluables": null,
+      "tauxAlerteLot": null,
+      "seuil": null,
+      "modeleSha256": null,
+      "erreurType": "ENTREE_REJETEE",
+      "erreurMessage": "Service d'inférence (422) : {\"detail\":{\"code\":\"ENTREE_REJETEE\",\"route\":\"REJECTED\",\"message\":\"Entrée invalide ou contradictoire : correction demandée, aucune prédiction.\",\"compatibilite\":{\"controles\":[{\"C0_type\":\"ok\",\"C1_georeference\":\"ok\",\"C2_bandes_rgb\":\"ok\",\"C3_resolution\":\"ok\",\"C4_radiometrie\":\"ok\",\"C5_couverture\":\"ok\",\"C6_declarations\":\"ok\",\"C7_plausibilite_spectrale\":\"non_verifiable\"},{\"C0_type\":\"ok\",\"C1_georeference\":\"ok\",\"C2_bandes_rgb\":\"bloquant\",\"C3_resolution\":\"ok\",\"C4_radiometrie\":\"a_pretraiter\",\"C5_couverture\":\"ok\",\"C6_declarations\":\"ok\",\"C7_plausibilite_spectrale\":\"non_verifiable\"}],\"paire\":{\"P1_meme_type\":\"ok\",\"P2_meme_capteur\":\"ok\",\"P3_resolutions_proches\":\"ok\",\"P4_meme_radiometrie\":\"bloquant\",\"P5_ordre_des_dates\":\"ok\"},\"avertissements\":[\"image 2 : Valeur de remplissage non déclarée détectée : 0 sur toutes les bandes (81.6% de l'échantillon) ; nodata déclaré : None. Pixels exclus, à confirmer par le fournisseur.\"],\"bandes_rgb\":[[1,2,3],null],\"modele_requis\":null,\"inference_autorisee\":false,\"raison_inference\":null,\"pretraitements\":[],\"mode_entree\":\"STANDARD\",\"route\":\"REJECTED\",\"description_route\":\"Entrée invalide ou contradictoire : correction demandée, aucune prédiction.\",\"codes\":[\"BANDES_NON_IDENTIFIEES\",\"RADIOMETRIES_DIFFERENTES\"],\"motifs\":[\"image 2 : rôles R, G, B non identifiés dans les métadonnées ([None, None, None]) ; les déclarer (champ bandes) si l'ordre est connu\",\"paire : P4_meme_radiometrie\"],\"profils\":[{\"fichier\":\"5773c973_region4_2019.tif\",\"type_detecte\":\"satellite_rgb\",\"type_declare\":null,\"type_retenu\":\"satellite_rgb\",\"coherence_declaration\":\"non_declare\",\"n_bandes\":3,\"roles_bandes\":[\"R\",\"G\",\"B\"],\"source_roles\":\"colorinterp\",\"dtype\":\"uint8\",\"radiometrie\":\"uint8\",\"nodata\":null,\"part_invalide\":0.0,\"crs\":\"EPSG:32633\",\"resolution_native_m\":0.5,\"date_acquisition\":\"2019-06-01\",\"source_date\":\"declaration\",\"capteur\":\"WorldView-2\",\"source_capteur\"",
+      "creeLe": "2026-12-03T03:13:56.559118Z",
+      "termineeLe": "2026-12-03T03:13:56.901102Z",
+      "inferenceId": null,
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain.",
+      "route": "REJECTED"
+    }
+  },
+  {
+    "etape": "image en réflectance : état final",
+    "requete": "GET /api/analyses/3",
+    "statut_http": 200,
+    "reponse": {
+      "id": 3,
+      "parcelleId": 1,
+      "parcelleNom": "Région 4",
+      "exploitationNom": "Région OQDS 4 (non vue à l'entraînement)",
+      "imageAvant": {
+        "id": 1,
+        "parcelleId": 1,
+        "dateAcquisition": "2019-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2019.tif",
+        "tailleOctets": 20986134,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/5773c973_region4_2019.tif",
+        "creeLe": "2026-12-03T03:13:21.030478Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "IN_DOMAIN"
+      },
+      "imageApres": {
+        "id": 4,
+        "parcelleId": 1,
+        "dateAcquisition": "2021-06-01",
+        "capteur": "WorldView-2",
+        "nomOriginal": "region4_2021_reflectance.tif",
+        "tailleOctets": 34463514,
+        "origine": "IMPORTE",
+        "chemin": "uploads/parcelle-1/455e1bc6_region4_2021_reflectance.tif",
+        "creeLe": "2026-12-03T03:13:56.320126Z",
+        "typeDeclare": null,
+        "typeRetenu": "satellite_rgb",
+        "routeIndicative": "REJECTED"
+      },
+      "corrigerRecalage": false,
+      "statut": "ECHEC",
+      "etape": "échec",
+      "statutLot": null,
+      "messageLot": null,
+      "decisionsExploitables": false,
+      "nbArbresEnvoyes": 13194,
+      "nbArbresAnalyses": null,
+      "nbAlertes": null,
+      "nbAlertesFortes": null,
+      "nbNonEvaluables": null,
+      "tauxAlerteLot": null,
+      "seuil": null,
+      "modeleSha256": null,
+      "erreurType": "ENTREE_REJETEE",
+      "erreurMessage": "Service d'inférence (422) : {\"detail\":{\"code\":\"ENTREE_REJETEE\",\"route\":\"REJECTED\",\"message\":\"Entrée invalide ou contradictoire : correction demandée, aucune prédiction.\",\"compatibilite\":{\"controles\":[{\"C0_type\":\"ok\",\"C1_georeference\":\"ok\",\"C2_bandes_rgb\":\"ok\",\"C3_resolution\":\"ok\",\"C4_radiometrie\":\"ok\",\"C5_couverture\":\"ok\",\"C6_declarations\":\"ok\",\"C7_plausibilite_spectrale\":\"non_verifiable\"},{\"C0_type\":\"ok\",\"C1_georeference\":\"ok\",\"C2_bandes_rgb\":\"bloquant\",\"C3_resolution\":\"ok\",\"C4_radiometrie\":\"a_pretraiter\",\"C5_couverture\":\"ok\",\"C6_declarations\":\"ok\",\"C7_plausibilite_spectrale\":\"non_verifiable\"}],\"paire\":{\"P1_meme_type\":\"ok\",\"P2_meme_capteur\":\"ok\",\"P3_resolutions_proches\":\"ok\",\"P4_meme_radiometrie\":\"bloquant\",\"P5_ordre_des_dates\":\"ok\"},\"avertissements\":[\"image 2 : Valeur de remplissage non déclarée détectée : 0 sur toutes les bandes (81.6% de l'échantillon) ; nodata déclaré : None. Pixels exclus, à confirmer par le fournisseur.\"],\"bandes_rgb\":[[1,2,3],null],\"modele_requis\":null,\"inference_autorisee\":false,\"raison_inference\":null,\"pretraitements\":[],\"mode_entree\":\"STANDARD\",\"route\":\"REJECTED\",\"description_route\":\"Entrée invalide ou contradictoire : correction demandée, aucune prédiction.\",\"codes\":[\"BANDES_NON_IDENTIFIEES\",\"RADIOMETRIES_DIFFERENTES\"],\"motifs\":[\"image 2 : rôles R, G, B non identifiés dans les métadonnées ([None, None, None]) ; les déclarer (champ bandes) si l'ordre est connu\",\"paire : P4_meme_radiometrie\"],\"profils\":[{\"fichier\":\"5773c973_region4_2019.tif\",\"type_detecte\":\"satellite_rgb\",\"type_declare\":null,\"type_retenu\":\"satellite_rgb\",\"coherence_declaration\":\"non_declare\",\"n_bandes\":3,\"roles_bandes\":[\"R\",\"G\",\"B\"],\"source_roles\":\"colorinterp\",\"dtype\":\"uint8\",\"radiometrie\":\"uint8\",\"nodata\":null,\"part_invalide\":0.0,\"crs\":\"EPSG:32633\",\"resolution_native_m\":0.5,\"date_acquisition\":\"2019-06-01\",\"source_date\":\"declaration\",\"capteur\":\"WorldView-2\",\"source_capteur\"",
+      "creeLe": "2026-12-03T03:13:56.559118Z",
+      "termineeLe": "2026-12-03T03:13:56.901102Z",
+      "inferenceId": null,
+      "avertissement": "Les résultats estiment la disparition apparente d'une couronne d'olivier entre deux dates. Ce n'est pas un diagnostic phytosanitaire : toute alerte doit être vérifiée sur le terrain.",
+      "route": "REJECTED"
+    }
+  },
+  {
+    "etape": "dates inversées",
+    "requete": "POST /api/parcelles/1/analyses",
+    "statut_http": 400,
+    "reponse": {
+      "code": "ORDRE_DES_DATES",
+      "message": "L'image « avant » doit être antérieure à l'image « après ».",
+      "statut": 400,
+      "horodatage": "2026-12-03T03:13:56.915790300Z"
+    }
+  }
+]

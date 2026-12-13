@@ -1,0 +1,42 @@
+{
+  "detection": {
+    "reseau": "dinov2",
+    "classique": "logistique_aug",
+    "ap_reseau": 0.8916,
+    "ic_reseau": [
+      0.7797,
+      0.9409
+    ],
+    "ap_classique": 0.8322,
+    "ic_classique": [
+      0.7373,
+      0.8999
+    ],
+    "ecart": 0.0594,
+    "ic_ecart": [
+      0.0066,
+      0.09
+    ],
+    "conclusion": "réseau meilleur"
+  },
+  "anticipation": {
+    "reseau": "dinov2",
+    "classique": "boosting",
+    "ap_reseau": 0.5449,
+    "ic_reseau": [
+      0.2671,
+      0.7388
+    ],
+    "ap_classique": 0.4923,
+    "ic_classique": [
+      0.2774,
+      0.6699
+    ],
+    "ecart": 0.0525,
+    "ic_ecart": [
+      -0.0587,
+      0.1202
+    ],
+    "conclusion": "écart non démontré"
+  }
+}

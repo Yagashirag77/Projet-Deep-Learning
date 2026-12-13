@@ -1,0 +1,40 @@
+{
+  "source": "étiquettes lues par une IA (Claude Opus 5.5), pas par des humains",
+  "arbres": 2400,
+  "relus": 240,
+  "pas_olivier": 331,
+  "constance_de_l_ia": {
+    "olivier": 0.958,
+    "etats_compares": 624,
+    "accord_etat": 0.832,
+    "kappa_etat_lineaire": 0.803,
+    "kappa_sec_ou_disparu": 0.8
+  },
+  "etats_par_date": {
+    "2016": {
+      "verte": 1553,
+      "partielle": 395,
+      "seche": 49,
+      "disparue": 72
+    },
+    "2019": {
+      "verte": 1096,
+      "partielle": 572,
+      "seche": 221,
+      "disparue": 179,
+      "illisible": 1
+    },
+    "2023": {
+      "verte": 583,
+      "partielle": 528,
+      "seche": 360,
+      "disparue": 597,
+      "illisible": 1
+    }
+  },
+  "par_role": {
+    "train": 1018,
+    "val": 529,
+    "test": 522
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "fige_le": "2026-12-03 02:56",
+  "regions": 5,
+  "tampon_m": 50.0,
+  "pli_k": "test = région k ; validation = région (k+1) mod 5 ; entraînement = les 3 autres",
+  "graines": [
+    20261106,
+    20262106,
+    20263106
+  ],
+  "max_epochs": 40,
+  "patience": 7,
+  "batch": 256,
+  "optimiseur": "AdamW lr=1e-3, wd=1e-4, ReduceLROnPlateau(0,5 ; 3) sur l'AP de validation",
+  "perte": "BCE, pos_weight = sqrt(neg/pos) ; gru : entropie croisée 3 états pondérée (racine de l'inverse des fréquences)",
+  "augmentation": {
+    "base": "rotation/symétrie communes, gain et biais ±10 % indépendants par date (espace normalisé)",
+    "forte": "en plus, indépendamment par date : gain 0,75–1,3 ; contraste 0,7–1,25 ; gamma 0,8–1,25"
+  },
+  "photo": "chaque date est ramenée à la radiométrie locale de 2019 (gain et décalage par canal, cellules stables de 4 m des blocs voisins de la même région), sans étiquette",
+  "recale": "patches 2021 recalés de la phase 2.7 (gelés le 26/11/2026)",
+  "variantes": {
+    "deux_dates": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "trois_dates": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2020,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "hybride": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.5,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "mlp_concat": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "concat",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "seule_2021": {
+      "tache": "disparition",
+      "dates": [
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "gru": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2020,
+        2021
+      ],
+      "fusion": "gru3",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "p_siamese": {
+      "tache": "precoce",
+      "dates": [
+        2019,
+        2020
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "p_cnn2020": {
+      "tache": "precoce",
+      "dates": [
+        2020
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "p_gru": {
+      "tache": "precoce",
+      "dates": [
+        2019,
+        2020
+      ],
+      "fusion": "gru",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": false
+    },
+    "aug_forte": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "forte",
+      "photo": false,
+      "recale": false
+    },
+    "photo": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": true,
+      "recale": false
+    },
+    "recale": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": false,
+      "recale": true
+    },
+    "recale_photo": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "base",
+      "photo": true,
+      "recale": true
+    },
+    "photo_aug": {
+      "tache": "disparition",
+      "dates": [
+        2019,
+        2021
+      ],
+      "fusion": "siamese",
+      "contrastive": 0.0,
+      "aug": "forte",
+      "photo": true,
+      "recale": false
+    }
+  },
+  "metrique": "AP = average precision discrète (scikit-learn), pas d'intégration trapézoïdale ; score = moyenne des 3 graines",
+  "choix": "AP de validation, par pli ; seuils et budgets fixés sur validation ; jamais sur le test",
+  "reserve": "OQDS a déjà été consulté : estimation interne ; un test indépendant reste nécessaire.",
+  "etiquettes": {
+    "disparition_arbres": 71956,
+    "disparition_ambigus_negatif_avec_annee": 338,
+    "disparition_ambigus_positif_sans_annee": 32,
+    "precoce_arbres": 73302,
+    "precoce_arbres_recuperes_par_filtre_causal": 1948,
+    "precoce_positifs_recuperes": 0
+  },
+  "sha256": {
+    "disparition": "4fbf2700292c5fb7284cf64a578e3666d9379ad534923522b7263f48552bc92d",
+    "precoce": "627dc18509444047f75b81e4cfc55e6d2a7bf590271bfb3e1070d07416f876b2"
+  }
+}

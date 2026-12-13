@@ -1,0 +1,15 @@
+{
+  "ouvert_le": "2026-12-03 21:15:06",
+  "choix": {
+    "anticipation": {
+      "classique": "boosting",
+      "reseau": "dinov2"
+    },
+    "detection": {
+      "classique": "logistique_aug",
+      "reseau": "dinov2"
+    }
+  },
+  "etiquettes_sha256": "3ea871552bf27aaea0190cb6bd0dc90bec2b82ac0396613a1d81e95d59ca0b7e",
+  "protocole_sha256": "99b2120041ff63f244154c44bb5128480b2e44e201fb970a50220071ee0d7395"
+}

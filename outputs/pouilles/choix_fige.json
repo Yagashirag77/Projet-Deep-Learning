@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03 21:15",
+  "choix": {
+    "anticipation": {
+      "classique": "boosting",
+      "reseau": "dinov2"
+    },
+    "detection": {
+      "classique": "logistique_aug",
+      "reseau": "dinov2"
+    }
+  }
+}

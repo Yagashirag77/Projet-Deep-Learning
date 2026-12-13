@@ -1,0 +1,10 @@
+date,etat_reel,pred_presente,pred_disparait_ensuite,pred_disparue
+2019,présente,9904,0,1
+2019,disparaît ensuite,8,0,0
+2019,disparue,0,0,0
+2020,présente,9712,143,50
+2020,disparaît ensuite,218,11,0
+2020,disparue,6,2,0
+2021,présente,9060,0,845
+2021,disparaît ensuite,0,0,0
+2021,disparue,25,0,212

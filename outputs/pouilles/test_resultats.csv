@@ -1,0 +1,15 @@
+tache,modele,famille,retenu,ap_val,ap_test,paires,positifs,hasard,s_pour_1000_paires,inspectes_5,trouves_5,precision_5,rappel_5,inspectes_20,trouves_20,precision_20,rappel_20
+detection,dinov2,reseau,True,0.9412,0.8916,1316,370,0.2812,9.06,66,66,1.0,0.1784,263,233,0.8859,0.6297
+detection,convnext,reseau,False,0.9265,0.8744,1316,370,0.2812,8.47,66,66,1.0,0.1784,263,231,0.8783,0.6243
+detection,logistique_aug,classique,True,0.9073,0.8322,1316,370,0.2812,4.9,66,66,1.0,0.1784,263,228,0.8669,0.6162
+detection,boosting_aug,classique,False,0.9066,0.8341,1316,370,0.2812,4.91,66,66,1.0,0.1784,263,222,0.8441,0.6
+detection,boosting,classique,False,0.9039,0.8249,1316,370,0.2812,4.91,66,66,1.0,0.1784,263,222,0.8441,0.6
+detection,logistique,classique,False,0.9036,0.8361,1316,370,0.2812,4.9,66,66,1.0,0.1784,263,231,0.8783,0.6243
+detection,siamese_zero,reseau,False,0.8828,0.8328,1316,370,0.2812,0.63,66,66,1.0,0.1784,263,225,0.8555,0.6081
+anticipation,dinov2,reseau,True,0.5989,0.5449,855,187,0.2187,8.32,43,36,0.8372,0.1925,171,82,0.4795,0.4385
+anticipation,convnext,reseau,False,0.576,0.5565,855,187,0.2187,8.88,43,35,0.814,0.1872,171,85,0.4971,0.4545
+anticipation,boosting,classique,True,0.5634,0.4923,855,187,0.2187,4.83,43,30,0.6977,0.1604,171,83,0.4854,0.4439
+anticipation,logistique,classique,False,0.5608,0.4724,855,187,0.2187,4.8,43,28,0.6512,0.1497,171,77,0.4503,0.4118
+anticipation,siamese_zero,reseau,False,0.5518,0.522,855,187,0.2187,0.63,43,34,0.7907,0.1818,171,80,0.4678,0.4278
+anticipation,boosting_aug,classique,False,0.5506,0.4982,855,187,0.2187,4.82,43,32,0.7442,0.1711,171,77,0.4503,0.4118
+anticipation,logistique_aug,classique,False,0.5427,0.4367,855,187,0.2187,4.8,43,26,0.6047,0.139,171,75,0.4386,0.4011

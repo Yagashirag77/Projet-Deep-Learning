@@ -1,0 +1,44 @@
+{
+  "arbres": 10806,
+  "hors_emprise": 0,
+  "crs": "EPSG:32633",
+  "resolution_origine_m": [
+    0.5,
+    0.5
+  ],
+  "seuil": 0.7147451043128967,
+  "taux_alerte_lot": 0.03461040162872478,
+  "G4_lot_suspendu": false,
+  "blocs": 70,
+  "blocs_G2": 1,
+  "blocs_recalage_douteux": 0,
+  "blocs_recalage_non_verifiable": 2,
+  "correction_recalage": false,
+  "bandes_rgb_lues": {
+    "avant": [
+      1,
+      2,
+      3
+    ],
+    "apres": [
+      1,
+      2,
+      3
+    ]
+  },
+  "decisions": {
+    "pas_d_alerte": 8226,
+    "image_non_exploitable": 2200,
+    "alerte_a_verifier": 332,
+    "alerte_forte": 41,
+    "bloc_atypique": 7
+  },
+  "decisions_hors_G4": {
+    "pas_d_alerte": 8226,
+    "image_non_exploitable": 2200,
+    "alerte_a_verifier": 332,
+    "alerte_forte": 41,
+    "bloc_atypique": 7
+  },
+  "note_G4": "G4 suppose un taux de disparition proche d'OQDS (2,3 %) ; une zone réellement plus touchée est suspendue à tort : consulter decision_hors_G4 et vérifier un échantillon."
+}

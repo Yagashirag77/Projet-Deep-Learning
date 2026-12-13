@@ -1,0 +1,15 @@
+tache,modele,famille,reglage,ap_val
+anticipation,dinov2,reseau,15 époques max,0.5989
+anticipation,convnext,reseau,15 époques max,0.576
+anticipation,boosting,classique,feuilles=8,0.5634
+anticipation,logistique,classique,C=0.01,0.5608
+anticipation,siamese_zero,reseau,40 époques max,0.5518
+anticipation,boosting_aug,classique,feuilles=8,0.5506
+anticipation,logistique_aug,classique,C=0.01,0.5427
+detection,dinov2,reseau,15 époques max,0.9412
+detection,convnext,reseau,15 époques max,0.9265
+detection,logistique_aug,classique,C=0.001,0.9073
+detection,boosting_aug,classique,feuilles=8,0.9066
+detection,boosting,classique,feuilles=4,0.9039
+detection,logistique,classique,C=0.01,0.9036
+detection,siamese_zero,reseau,40 époques max,0.8828

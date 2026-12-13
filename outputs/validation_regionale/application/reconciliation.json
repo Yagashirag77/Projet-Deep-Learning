@@ -1,0 +1,55 @@
+{
+  "benchmark_arbres": 10205,
+  "application_arbres": 10199,
+  "hors_emprise": 6,
+  "hors_emprise_ids": [
+    49302,
+    49303,
+    49323,
+    49331,
+    49802,
+    49816
+  ],
+  "hors_emprise_positifs": 0,
+  "hors_emprise_alertes_benchmark": 0,
+  "hors_emprise_ligne_colonne": [
+    [
+      4545,
+      14446
+    ],
+    [
+      4553,
+      14446
+    ],
+    [
+      4631,
+      14447
+    ],
+    [
+      4644,
+      14449
+    ],
+    [
+      4470,
+      14453
+    ],
+    [
+      4501,
+      14448
+    ]
+  ],
+  "alertes_benchmark": 473,
+  "alertes_application": 449,
+  "alertes_ecartees_par_motif": {
+    "image_non_exploitable": 24
+  },
+  "positifs_parmi_alertes_ecartees": 6,
+  "vrais_positifs_benchmark": 171,
+  "vrais_positifs_application": 165,
+  "non_evaluables_par_motif": {
+    "image_non_exploitable": 1715,
+    "bloc_atypique": 2
+  },
+  "ecart_max_score": 1.4991455077328908e-07,
+  "seuil": 0.718514084815979
+}
